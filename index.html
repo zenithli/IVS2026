@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IVS 2026 京都 Side Events｜不买 IVS PASS 版行程方案</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;--card:#ffffff;--ink:#152033;--muted:#637083;--line:#dde4ee;
+      --green:#0f8a5f;--green-bg:#e8f7f0;--yellow:#a06500;--yellow-bg:#fff4db;
+      --blue:#1f5fbf;--blue-bg:#eaf2ff;--red:#b23b3b;--red-bg:#ffeaea;
+      --gray:#687386;--gray-bg:#eef1f5;--shadow:0 10px 28px rgba(31,42,68,.08);--radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Noto Sans JP","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;background:linear-gradient(180deg,#eef4ff 0,#f6f7fb 280px);color:var(--ink);line-height:1.55}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+    .hero{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-80px;background:radial-gradient(circle,rgba(31,95,191,.18),rgba(31,95,191,0) 70%)}
+    h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+    h2{font-size:22px;margin:34px 0 14px}
+    h3{font-size:18px;margin:0 0 8px}
+    .subtitle{font-size:16px;color:var(--muted);max-width:900px;margin:0 0 18px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid transparent}
+    .pill.green{background:var(--green-bg);color:var(--green);border-color:#caeddc}
+    .pill.yellow{background:var(--yellow-bg);color:var(--yellow);border-color:#f7ddb0}
+    .pill.blue{background:var(--blue-bg);color:var(--blue);border-color:#cfe1ff}
+    .pill.gray{background:var(--gray-bg);color:var(--gray);border-color:#dde3ea}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(31,42,68,.05)}
+    .metric b{font-size:22px;display:block}.metric span{font-size:13px;color:var(--muted)}
+    .period{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .period .seg{flex:1;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .period .seg b{display:block;font-size:14px}.period .seg.core{border-left:5px solid var(--green)}.period .seg.pre{border-left:5px solid var(--blue)}
+    .period .seg span{font-size:13px;color:var(--muted)}
+    .notice{background:#fff;border-left:5px solid var(--yellow);border-radius:14px;padding:14px 16px;margin:18px 0;box-shadow:0 4px 14px rgba(31,42,68,.04);font-size:14px}
+    .columns{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+    .toc{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .toc h3{font-size:15px;margin-bottom:10px}.toc a{display:block;padding:8px 0;border-bottom:1px solid #eef1f5;color:#31405a;font-size:14px}.toc a:last-child{border-bottom:0}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.legend .pill{font-size:12px;padding:5px 9px}
+    .timeline{position:relative;margin-top:8px}.timeline:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+    .day{position:relative;margin:0 0 24px;padding-left:48px}
+    .day-marker{position:absolute;left:7px;top:5px;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 0 0 4px #eef4ff}
+    .day.precore .day-marker{border-color:#7aa0d8}
+    .day-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .day-date{font-weight:900;font-size:19px}.day-theme{color:var(--muted);font-size:14px}
+    .day-tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px}.day-tag.core{background:var(--green-bg);color:var(--green)}.day-tag.pre{background:var(--blue-bg);color:var(--blue)}
+    .event-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+    .event-top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+    .time{font-weight:900;color:#0d2a52;font-size:15px;white-space:nowrap;background:#f1f5fb;border:1px solid #e0e7f1;border-radius:12px;padding:7px 10px;text-align:center}
+    .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.badge{font-size:12px;border-radius:999px;padding:4px 8px;background:#f1f4f8;color:#526070;font-weight:700}.badge.ai{background:#eaf2ff;color:#1f5fbf}.badge.cvc{background:#fff4db;color:#a06500}.badge.ma{background:#ffeaea;color:#b23b3b}.badge.real{background:#e8f7f0;color:#0f8a5f}.badge.web3{background:#f1eaff;color:#6540b8}
+    .status{font-size:12px;font-weight:900;border-radius:999px;padding:5px 9px;display:inline-block;margin-bottom:8px}.status.core{background:var(--green-bg);color:var(--green)}.status.check{background:var(--yellow-bg);color:var(--yellow)}.status.reserve{background:var(--gray-bg);color:var(--gray)}.status.risk{background:var(--red-bg);color:var(--red)}
+    .intro{background:#f0f7ff;border-left:4px solid var(--blue);border-radius:10px;padding:11px 13px;margin:11px 0;font-size:14px;line-height:1.6}
+    .intro b{color:var(--blue)}
+    .venue{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:11px 0 4px;font-size:14px}
+    .venue .vname{font-weight:800;color:#27364d}
+    .addr{width:100%;color:var(--muted);font-size:13px;margin-top:2px}
+    .map-link{display:inline-flex;align-items:center;gap:5px;background:#eef4ff;color:var(--blue);border:1px solid #d4e3ff;border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px}
+    .map-link:hover{background:#dfeaff;text-decoration:none}
+    .factcheck{font-size:12.5px;background:#f8fafc;border:1px dashed var(--line);border-radius:9px;padding:8px 11px;margin:10px 0;color:var(--muted);line-height:1.6}
+    .factcheck .ok{color:var(--green);font-weight:800}.factcheck .warn{color:var(--yellow);font-weight:800}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{display:inline-block;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px}.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#1a52a6;text-decoration:none}.btn.secondary{background:#eef4ff;color:var(--blue);border:1px solid #d4e3ff}.btn.gray{background:#f1f4f8;color:#4d5a6c;border:1px solid #e1e6ee}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #edf1f6;vertical-align:top;font-size:14px}th{background:#f3f6fb;font-size:13px;color:#526070}tr:last-child td{border-bottom:0}.rank{font-weight:900;color:var(--blue)}
+    .script{background:#0e1726;color:#eaf2ff;border-radius:18px;padding:18px;margin-top:12px;box-shadow:var(--shadow)}.script pre{white-space:pre-wrap;font-family:inherit;margin:0;font-size:14px}.script b{color:#fff}
+    .footer{color:var(--muted);font-size:12px;margin-top:28px;text-align:center;line-height:1.7}
+    /* BGM player */
+    .bgm{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:9px;background:rgba(14,23,38,.92);color:#fff;border-radius:999px;padding:9px 14px 9px 11px;box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(6px)}
+    .bgm button{width:34px;height:34px;border-radius:50%;border:0;background:#1f5fbf;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .bgm .bgm-label{font-size:12px;line-height:1.2}.bgm .bgm-label b{font-size:12.5px}.bgm .bgm-label span{color:#9fb4d4;font-size:11px}
+    /* Enter overlay */
+    .enter{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#0c1422 0%,#152033 48%,#1f3a6b 100%);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .6s ease,visibility .6s}
+    .enter.hidden{opacity:0;visibility:hidden}
+    .enter:after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(31,95,191,.32),rgba(31,95,191,0) 70%);pointer-events:none}
+    .enter-box{padding:30px;max-width:580px;position:relative;z-index:1}
+    .enter-tag{font-size:13px;letter-spacing:.32em;color:#7aa0d8;font-weight:800;margin-bottom:20px}
+    .enter-title{font-size:clamp(30px,7vw,48px);line-height:1.18;margin:0 0 16px;font-weight:900;letter-spacing:-.01em}
+    .enter-title b{color:#7ab3ff}
+    .enter-sub{font-size:15px;color:#b9c6dd;line-height:1.85;margin:0 0 30px}
+    .enter-btn{background:#1f5fbf;color:#fff;border:0;border-radius:999px;padding:15px 38px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(31,95,191,.45);transition:transform .2s,background .2s}
+    .enter-btn:hover{background:#2a6fd0;transform:translateY(-2px)}
+    .enter-skip{display:block;margin:16px auto 0;background:none;border:0;color:#8d9cb8;font-size:13px;cursor:pointer;text-decoration:underline}
+    .enter-note{margin-top:14px;font-size:12px;color:#7e8ba5}
+    @media(max-width:900px){.columns{grid-template-columns:1fr}.toc{position:static}.grid{grid-template-columns:repeat(2,1fr)}.event-top{flex-direction:column}.time{white-space:normal}}
+    @media(max-width:560px){.hero{padding:20px}.grid{grid-template-columns:1fr}h1{font-size:23px}.day{padding-left:36px}.timeline:before{left:12px}.day-marker{left:1px}.wrap{padding:18px 12px 80px}.bgm .bgm-label{display:none}}
+    @media print{body{background:#fff}.toc,.actions,.bgm{display:none}.event-card,.hero,table{box-shadow:none}.columns{grid-template-columns:1fr}.wrap{max-width:none}}
+  </style>
+</head>
+<body>
+  <div class="enter" id="enter">
+    <div class="enter-box">
+      <div class="enter-tag">IVS 2026 · KYOTO · SIDE EVENTS</div>
+      <h1 class="enter-title">不买 IVS PASS 版<br><b>行动方案</b></h1>
+      <p class="enter-sub">AI落地 · CVC · M&amp;A · Web3 · 不动产开放创新<br>10 个已核实活动 · 覆盖 6/29 – 7/3</p>
+      <button class="enter-btn" id="enterBtn">▶ 点击进入 · 开启背景音乐</button>
+      <button class="enter-skip" id="enterSkip">静音进入</button>
+      <div class="enter-note">Tokyo Night シティポップ BGM · 进入后右下角可暂停</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="hero">
+      <h1>IVS 2026 京都 Side Events｜不买 IVS PASS 版行动方案</h1>
+      <p class="subtitle">目标：只参加不需要主会场 IVS PASS 的 Side Events / 相关活动，用最小成本覆盖 <b>AI落地、SaaS、Web3、CVC、M&amp;A、一般社团法人/创业支援、不动产开放创新</b>。每个活动都标注了「中文简介 + 目的 + 时间地点 + Google 地图定位」。</p>
+      <div class="meta">
+        <span class="pill green">✅ 核心申请：优先提交</span>
+        <span class="pill yellow">⚠️ 需确认：参加条件 / 费用以活动页为准</span>
+        <span class="pill gray">🕘 候补：时间冲突或 ROI 次优</span>
+        <span class="pill blue">📌 核实更新：2026-06-23（10/10 活动逐个核对 4S 官方页）</span>
+      </div>
+      <div class="grid">
+        <div class="metric"><b>10</b><span>纳入页面的活动</span></div>
+        <div class="metric"><b>4</b><span>最核心申请</span></div>
+        <div class="metric"><b>6/29–7/3</b><span>覆盖时间</span></div>
+        <div class="metric"><b>No PASS</b><span>主会票不作为前提</span></div>
+      </div>
+      <div class="period">
+        <div class="seg core"><b>🟢 IVS2026 正会期：7/1（水）– 7/3（金）</b><span>官方主会场：みやこめっせ／ロームシアター京都／IVS CORE（ホテルオークラ京都・完全招待制）。本页活动均为周边 Side Events，不以主会票为前提。</span></div>
+        <div class="seg pre"><b>🔵 会前预热：6/29（月）– 6/30（火）</b><span>正会期之前的相关活动，提前进入状态、预约破冰。</span></div>
+      </div>
+      <div class="notice"><b>重要原则：</b>IVS 官方提醒 Side Events 由各主办方管理、规则可能变化。本页「不需要 IVS PASS」不是最终保证；<b>各活动的「参加条件 / 费用 / 终了时间」以 4S 活动页最终显示为准</b>。日期·时间·会场已逐个对照官方页核实（见每张卡片的 ✅ 标注）。</div>
+    </section>
+
+    <div class="columns">
+      <main>
+        <section id="summary">
+          <h2>一眼结论：你的最佳路线</h2>
+          <table>
+            <thead><tr><th>优先级</th><th>活动</th><th>结论</th><th>为什么适合你</th></tr></thead>
+            <tbody>
+              <tr><td class="rank">S</td><td>Mizuho Meet &amp; Matcha（7/1）</td><td>必申</td><td>免费午餐交流，金融机构 / VC / CVC / 创业者；适合 J-Biz / 不动产 / SaaS 破冰。</td></tr>
+              <tr><td class="rank">S</td><td>AI &amp; Trusted Systems（7/2）</td><td>必申</td><td>AI Agent、Trusted AI、Web3/Blockchain、Venture Building，和你的 AI 落地路线最贴合。</td></tr>
+              <tr><td class="rank">A+</td><td>CVC18社 起業家×CVC交流会（7/2）</td><td>强烈申请</td><td>用「宿泊/不动产运营 AI SaaS」测试 CVC/大企业 PoC 可能。</td></tr>
+              <tr><td class="rank">A</td><td>東急不動産 FULL BLOOM（7/3）</td><td>加入</td><td>不动产 × DeepTech × 开放创新，和你的多项目交叉度最高。</td></tr>
+              <tr><td class="rank">A-</td><td>IVS前夜祭 SBI×NIKKEI（6/30）</td><td>申请但需确认</td><td>CVC reverse pitch，理解大企业/CVC 想看什么；入场条件以活动页为准。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="timeline">
+          <h2>时间线（含简介 · 地点 · 地图）</h2>
+          <div class="timeline">
+
+            <!-- 6/29 -->
+            <div class="day precore">
+              <div class="day-marker"></div>
+              <div class="day-head"><div class="day-date">6/29 周一</div><span class="day-tag pre">会前预热</span><div class="day-theme">AI 经营层预热</div></div>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 正式加入</span><h3>第3回 京都AI座談会｜経営層のためのAI活用 — 技術の最前線と、現場のリアル</h3></div><div class="time">14:00 起</div></div>
+                <div class="badges"><span class="badge ai">AI</span><span class="badge">経営層</span><span class="badge">startup</span></div>
+                <div class="intro">💡 <b>简介</b>：面向「经营者」的 AI 活用座谈会（第 3 回），讲技术前沿 + 落地现场的真实情况。<b>目的</b>：会前两天提前预热，把"AI 怎么落地到民宿 / 不动产 / J-Biz / 一般社团法人运营"想清楚，带着具体问题进场。</div>
+                <div class="venue"><span class="vname">📍 京都河原町ガーデン 8階</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=京都河原町ガーデン">📍 Google 地图</a><div class="addr">京都市下京区四条通河原町東入真町68</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>（4S 官方页）：6/29（月）· 14:00 起 · 京都河原町ガーデン 8階。 <span class="warn">⚠️ 参加条件</span> 页面未明记，报名时确认。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/22085015-121a-45c5-a714-cae299407cf4" target="_blank">打开报名入口</a></div>
+              </article>
+            </div>
+
+            <!-- 6/30 -->
+            <div class="day precore">
+              <div class="day-marker"></div>
+              <div class="day-head"><div class="day-date">6/30 周二</div><span class="day-tag pre">会前预热</span><div class="day-theme">CVC / 前夜祭 / 投资视角</div></div>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status check">⚠️ 申请但需确认</span><h3>IVS前夜祭｜IVS攻略トーク × CVCリバースピッチ by SBI × NIKKEI THE PITCH</h3></div><div class="time">16:00 起</div></div>
+                <div class="badges"><span class="badge cvc">CVC</span><span class="badge">SBI</span><span class="badge">NIKKEI</span><span class="badge">資金調達</span></div>
+                <div class="intro">💡 <b>简介</b>：SBI × 日经 THE PITCH 联办的 IVS 前夜祭，含「IVS 攻略 talk」+「CVC 逆向 pitch」（由 CVC 主动展示他们想找什么）。<b>目的</b>：在正会期前，先摸清大企业 / CVC 的关注点，为 J-Biz、AI 民宿 SaaS、Web3/不动产项目设计更像"合作对象"的表达。</div>
+                <div class="venue"><span class="vname">📍 京都産業会館ホール</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=京都産業会館ホール 京都">📍 Google 地图</a><div class="addr">京都市下京区函谷鉾町78（京都経済センター内）</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：6/30（火）· 16:00 起 · 京都産業会館ホール。 <span class="warn">⚠️ 入场条件</span> 公开页未直接显示是否需 IVS ticket，报名后确认；若要求 ticket 或审核不过直接跳过。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/ja/c5fbfee1-9568-4381-9e20-fb2029b62337" target="_blank">打开报名入口</a></div>
+              </article>
+            </div>
+
+            <!-- 7/1 -->
+            <div class="day">
+              <div class="day-marker"></div>
+              <div class="day-head"><div class="day-date">7/1 周三</div><span class="day-tag core">正会期 Day1</span><div class="day-theme">金融机构 / VC / CVC 午餐破冰</div></div>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 核心必申</span><h3>Mizuho Meet &amp; Matcha 26 Summer ― カジュアルランチ交流会【参加費無料】</h3></div><div class="time">12:00 起</div></div>
+                <div class="badges"><span class="badge cvc">VC / CVC</span><span class="badge">Mizuho</span><span class="badge">Networking</span><span class="badge">Lunch</span></div>
+                <div class="intro">💡 <b>简介</b>：瑞穗（Mizuho）银行主办的休闲午餐交流会，<b>明确免费</b>，面向 startups 与 investors。<b>目的</b>：低压力认识金融机构、VC/CVC、创业者，适合 J-Biz 和 AI SaaS 做初步破冰——带名片，准备一句"日本创业支援 + 宿泊/不动产运营 AI 化"的 30 秒自我介绍。</div>
+                <div class="venue"><span class="vname">📍 平安神宮会館 迎賓殿</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=平安神宮会館">📍 Google 地图</a><div class="addr">京都市左京区岡崎西天王町97</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/1（水）· 12:00 起 · 平安神宮会館 迎賓殿 · <b>参加费免费</b>（官方页确认）。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/ja/99deb1eb-7543-49cf-9857-1f89b785a498" target="_blank">打开报名入口</a></div>
+              </article>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status check">⚠️ 高价值，条件需确认</span><h3>FINCHI Night KYOTO（IVS2026 KYOTO 公式 Side Event）</h3></div><div class="time">19:00 起</div></div>
+                <div class="badges"><span class="badge ma">M&amp;A</span><span class="badge cvc">CVC</span><span class="badge">事業会社</span><span class="badge">Capital Alliance</span></div>
+                <div class="intro">💡 <b>简介</b>：IVS 官方认定的 Side Event，金融 / 资本主题夜场。<b>目的</b>：适合资本战略、M&amp;A、业务资本合作，匹配你"多项目经营 + J-Biz + 不动产/民宿 + SaaS"的长期路径。</div>
+                <div class="venue"><span class="vname">📍 GOOD NATURE STATION（Hyssop）</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=GOOD NATURE STATION 京都">📍 Google 地图</a><div class="addr">京都市下京区河原町通四条下ル稲荷町2丁目318-6</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/1（水）· 19:00 起 · GOOD NATURE STATION Hyssop。 <span class="warn">⚠️ 参加条件</span> 官方页未写是否招待制，报名时确认（原计划标注的 invitation-only 未在官方页证实）。</div>
+                <div class="actions"><a class="btn secondary" href="https://4s.link/ja/b58fa41c-eadb-414a-9ae6-e0d18959c7f8" target="_blank">打开报名入口</a></div>
+              </article>
+            </div>
+
+            <!-- 7/2 -->
+            <div class="day">
+              <div class="day-marker"></div>
+              <div class="day-head"><div class="day-date">7/2 周四</div><span class="day-tag core">正会期 Day2</span><div class="day-theme">CVC + AI 落地日</div></div>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 核心申请</span><h3>【CVC18社が集結！】起業家 × CVC 交流会</h3></div><div class="time">16:00 起</div></div>
+                <div class="badges"><span class="badge cvc">CVC</span><span class="badge">PoC</span><span class="badge">Startup</span></div>
+                <div class="intro">💡 <b>简介</b>：18 家 CVC（企业风投）集结的创业者 × CVC 交流会。<b>目的</b>：直接验证"民宿 / 不动产运营 AI SaaS（宿管家系统）"是否有大企业合作或 PoC 可能——建议用"项目方"身份参加，别只写"学习"。现场可问：宿泊・不動産運営SaaSで、CVCが見たいPoC条件は何ですか？</div>
+                <div class="venue"><span class="vname">📍 益次郎楽王ビル B1F</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=益次郎楽王ビル 京都市下京区石不動之町695">📍 Google 地图</a><div class="addr">京都市下京区石不動之町695</div></div>
+                <div class="factcheck"><span class="ok">✅ 日期已确认 = 7/2（木）</span>（官方页核实，旧版"4S 显示 7/1"的冲突已消除）· 16:00 起 · 益次郎楽王ビル B1F。 <span class="warn">⚠️ 终了时间</span> 官方页未明记（旧版"16:00–18:00"为推测）。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/startupxcvc2026" target="_blank">打开报名入口</a></div>
+              </article>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status check">⚠️ 值得申请，与 CVC18 时间重叠</span><h3>AI0次会 by DeNA &amp; Delight ― AI事業アイデア探しからグローバル、資金調達まで</h3></div><div class="time">17:00 起</div></div>
+                <div class="badges"><span class="badge ai">AI</span><span class="badge">DeNA</span><span class="badge">Delight Ventures</span><span class="badge cvc">Funding</span></div>
+                <div class="intro">💡 <b>简介</b>：DeNA 与 Delight Ventures 主办，主题从 AI 事业 idea 到全球化、融资。<b>目的</b>：适合找合伙人、谈资金、做 AI SaaS 产品化。与 CVC18 时间部分重叠——若都通过，优先 CVC18（更贴合度）；若你更想做 AI 产品化，则转来这场。</div>
+                <div class="venue"><span class="vname">📍 GOOD NATURE STATION（ERUTAN）</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=GOOD NATURE STATION 京都">📍 Google 地图</a><div class="addr">京都市下京区河原町通四条下ル稲荷町（GOOD NATURE STATION 内）</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/2（木）· 17:00 起 · GOOD NATURE STATION ERUTAN。 <span class="warn">⚠️ 参加条件</span> 报名确定后显示参加者名单，条件以活动页为准。</div>
+                <div class="actions"><a class="btn secondary" href="https://4s.link/ja/d80e816a-f8bf-4630-aa67-c20799f37df6" target="_blank">打开报名入口</a></div>
+              </article>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 晚上主线</span><h3>AI &amp; Trusted Systems vol.2 ― AI時代の経営・信頼・実装</h3></div><div class="time">20:00 起</div></div>
+                <div class="badges"><span class="badge ai">AI</span><span class="badge ai">AgenticAI</span><span class="badge web3">Blockchain / Onchain</span><span class="badge">VentureBuilding</span></div>
+                <div class="intro">💡 <b>简介</b>：可信 AI 系统主题的小规模、承认制、深度对话夜场，标签直接覆盖 AI、DeepTech、AgenticAI、OpenInnovation、Blockchain、Onchain。<b>目的</b>：从"工具使用"转向"可信 AI 系统 + 真实业务实施 + Web3/Onchain 交叉"的人脉——带一个真实流程（预约→清扫→设备台账→客服→账务），问怎么设计 Agent PoC。</div>
+                <div class="venue"><span class="vname">📍 会场报名后通知</span><span class="addr">官方页未公开会场（承认制小规模活动，通过后通知地点）。</span></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/2（木）· 20:00 起。 <span class="warn">⚠️ 会场 / 承认制</span> 官方页未公开会场，需申请通过后获取。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/ibex_foundation_ai_2" target="_blank">打开报名入口</a></div>
+              </article>
+            </div>
+
+            <!-- 7/3 -->
+            <div class="day">
+              <div class="day-marker"></div>
+              <div class="day-head"><div class="day-date">7/3 周五</div><span class="day-tag core">正会期 Day3</span><div class="day-theme">跨境 / 专家网络 / 不动产开放创新</div></div>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 核心申请</span><h3>グローバル起業家・投資家交流会（Global Entrepreneurs &amp; Investors Kyoto 2026）</h3></div><div class="time">14:00 起</div></div>
+                <div class="badges"><span class="badge">海外投資</span><span class="badge">India</span><span class="badge">Africa</span><span class="badge">China</span><span class="badge">Open Innovation</span></div>
+                <div class="intro">💡 <b>简介</b>：面向全球创业者与投资人的交流会（主办 SGgrow），覆盖印度 / 非洲 / 中国 / 跨境主题。<b>目的</b>：贴合你"日本 + 华人创业支援 + 马来西亚资产 + 跨境投资"的背景，找海外资产与跨境合作人脉。</div>
+                <div class="venue"><span class="vname">📍 QUESTION 4F</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=QUESTION 京都 烏丸御池">📍 Google 地图</a><div class="addr">京都市中京区河原町通御池下る下丸屋町390-2</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/3（金）· 14:00 起 · QUESTION 4F。 <span class="warn">⚠️ 参加条件</span> 详情向主办（SGgrow）确认。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/global-entrepreneurs-investors-kyoto-2026" target="_blank">打开报名入口</a></div>
+              </article>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status check">⚠️ 值得申请</span><h3>IVS専門家NIGHT 2026</h3></div><div class="time">16:00 起</div></div>
+                <div class="badges"><span class="badge">弁護士</span><span class="badge">専門家</span><span class="badge">Startup Support</span><span class="badge ma">M&amp;A</span></div>
+                <div class="intro">💡 <b>简介</b>：聚集律师、税理士、会计士、行政书士、M&amp;A 顾问等专家的交流之夜，地点就在京都的法律事务所内。<b>目的</b>：为 J-Biz / 创业支援搭建专业服务网络，比普通社交更能直接连接到可信赖的士业资源。</div>
+                <div class="venue"><span class="vname">📍 Kollect京都法律事務所</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kollect京都法律事務所">📍 Google 地图</a><div class="addr">京都市中京区三条通油小路東入塩屋町54 母の木ビル 2階</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/3（金）· 16:00 起 · Kollect京都法律事務所。 <span class="warn">⚠️ 参加条件</span> 以活动页为准。</div>
+                <div class="actions"><a class="btn secondary" href="https://4s.link/ivsexpertnight2026" target="_blank">打开报名入口</a></div>
+              </article>
+              <article class="event-card">
+                <div class="event-top"><div><span class="status core">✅ 不动产 / DeepTech 强相关</span><h3>東急不動産 × IVS in 京都「FULL BLOOM」Global Co Creation Night</h3></div><div class="time">18:00 起</div></div>
+                <div class="badges"><span class="badge real">不動産</span><span class="badge ai">DeepTech</span><span class="badge">Open Innovation</span><span class="badge">Global</span></div>
+                <div class="intro">💡 <b>简介</b>：东急不动产 × IVS 的共创夜，主题"都市 × DeepTech × 娱乐"的社会实装，含东急不动产、Scrum Studio、共创案例、startup pitch 与 networking。<b>目的</b>：和你的不动产 / 民宿 / DeepTech / 开放创新交叉度最高的一场，适合找大企业开放创新合作。</div>
+                <div class="venue"><span class="vname">📍 Open Innovation Cafe「KOIN」（京都経済センター 3階）</span><a class="map-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=KOIN 京都経済センター">📍 Google 地图</a><div class="addr">京都市下京区函谷鉾町78 京都経済センター 3階</div></div>
+                <div class="factcheck"><span class="ok">✅ 已核实</span>：7/3（金）· 18:00 起 · KOIN（京都経済センター3階）。 <span class="warn">⚠️ 费用 / 终了时间</span> 官方页未明记（旧版"免费 · 事前登录制 · 18:00–20:30"为推测，请以活动页为准）。</div>
+                <div class="actions"><a class="btn primary" href="https://4s.link/tokyulandivs0703" target="_blank">打开报名入口</a></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="decision">
+          <h2>取舍规则</h2>
+          <table>
+            <thead><tr><th>场景</th><th>优先选择</th><th>理由</th></tr></thead>
+            <tbody>
+              <tr><td>只能去 7/2 一天</td><td>CVC18社（16:00）→ AI &amp; Trusted Systems（20:00）</td><td>一下午一晚上，覆盖 CVC 合作 + AI Agent/Web3，效率最高。</td></tr>
+              <tr><td>7/1 和 7/2 能去</td><td>Mizuho（7/1）→ CVC18社（7/2）→ AI &amp; Trusted Systems（7/2）</td><td>金融/CVC 破冰 + AI 落地验证，是最强组合。</td></tr>
+              <tr><td>7/3 只能选一个晚上活动</td><td>東急不動産 FULL BLOOM（18:00）</td><td>和你的不动产/民宿/DeepTech/开放创新交叉度最高。</td></tr>
+              <tr><td>想发展 J-Biz 专家网络</td><td>IVS専門家NIGHT（7/3 16:00）</td><td>直接连接律师、会计、税务、创业支援资源。</td></tr>
+              <tr><td>想做跨境/海外资产</td><td>Global Entrepreneurs（7/3 14:00）</td><td>适合你中国语圈、日本、马来西亚资产背景。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="script">
+          <h2>统一申请理由（日文 · 报名时可直接用）</h2>
+          <div class="script"><pre>大阪で宿泊・不動産関連事業を運営しながら、外国人・華人起業家向けの日本進出支援にも取り組んでいます。
+現在は、民泊・小規模宿泊事業者向けの運営管理SaaSとAI Agent活用を検討しており、予約管理、清掃指示、設備台帳、顧客対応、請求・領収書整理などの現場業務の自動化に関心があります。
+AI、SaaS、Web3、CVC、M&amp;A、不動産領域の方々と情報交換・事業連携の可能性を探したく、参加を希望します。</pre></div>
+        </section>
+
+        <section id="sources">
+          <h2>入口清单（10 个 · 均已核对 4S 官方页）</h2>
+          <table>
+            <thead><tr><th>活动</th><th>日期</th><th>入口</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>第3回 京都AI座談会</td><td>6/29</td><td><a href="https://4s.link/22085015-121a-45c5-a714-cae299407cf4" target="_blank">4S入口</a></td><td>正式加入</td></tr>
+              <tr><td>IVS前夜祭 SBI × NIKKEI</td><td>6/30</td><td><a href="https://4s.link/ja/c5fbfee1-9568-4381-9e20-fb2029b62337" target="_blank">4S入口</a></td><td>需确认入场</td></tr>
+              <tr><td>Mizuho Meet &amp; Matcha</td><td>7/1</td><td><a href="https://4s.link/ja/99deb1eb-7543-49cf-9857-1f89b785a498" target="_blank">4S入口</a></td><td>核心 · 免费</td></tr>
+              <tr><td>FINCHI Night KYOTO</td><td>7/1</td><td><a href="https://4s.link/ja/b58fa41c-eadb-414a-9ae6-e0d18959c7f8" target="_blank">4S入口</a></td><td>条件需确认</td></tr>
+              <tr><td>CVC18社 起業家×CVC交流会</td><td>7/2</td><td><a href="https://4s.link/startupxcvc2026" target="_blank">4S入口</a></td><td>核心申请</td></tr>
+              <tr><td>AI0次会 by DeNA &amp; Delight</td><td>7/2</td><td><a href="https://4s.link/ja/d80e816a-f8bf-4630-aa67-c20799f37df6" target="_blank">4S入口</a></td><td>时间重叠 / 需确认</td></tr>
+              <tr><td>AI &amp; Trusted Systems vol.2</td><td>7/2</td><td><a href="https://4s.link/ibex_foundation_ai_2" target="_blank">4S入口</a></td><td>核心 · 承认制</td></tr>
+              <tr><td>Global Entrepreneurs &amp; Investors</td><td>7/3</td><td><a href="https://4s.link/global-entrepreneurs-investors-kyoto-2026" target="_blank">4S入口</a></td><td>核心申请</td></tr>
+              <tr><td>IVS専門家NIGHT 2026</td><td>7/3</td><td><a href="https://4s.link/ivsexpertnight2026" target="_blank">4S入口</a></td><td>值得申请</td></tr>
+              <tr><td>東急不動産 FULL BLOOM</td><td>7/3</td><td><a href="https://4s.link/tokyulandivs0703" target="_blank">4S入口</a></td><td>核心申请</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <aside class="toc">
+        <h3>快速导航</h3>
+        <a href="#summary">一眼结论</a>
+        <a href="#timeline">时间线 · 简介 · 地图</a>
+        <a href="#decision">取舍规则</a>
+        <a href="#script">申请理由</a>
+        <a href="#sources">入口清单</a>
+        <div class="legend">
+          <span class="pill green">✅ 核心</span>
+          <span class="pill yellow">⚠️ 确认</span>
+          <span class="pill gray">候补</span>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7">
+          <b>核实说明</b>：日期·时间·会场已逐个对照 4S 官方页（2026-06-23）。带 ⚠️ 的「参加条件 / 费用 / 终了时间」官方页未明记，请以活动页为准。
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      本页为个人行程辅助页面。活动信息以各 4S 活动详情页最终显示为准。<br>
+      IVS2026 正会期 2026/7/1–7/3（京都·みやこめっせ 等）｜核实更新 2026-06-23
+    </div>
+  </div>
+
+  <!-- BGM -->
+  <div class="bgm">
+    <button id="bgmBtn" type="button" aria-label="播放背景音乐">▶</button>
+    <div class="bgm-label"><b>Tokyo Night</b><br><span>シティポップ BGM</span></div>
+  </div>
+  <audio id="bgmAudio" src="bgm.m4a" loop preload="auto"></audio>
+  <script>
+    (function(){
+      var a=document.getElementById('bgmAudio'),b=document.getElementById('bgmBtn');
+      var enter=document.getElementById('enter'),enterBtn=document.getElementById('enterBtn'),enterSkip=document.getElementById('enterSkip');
+      a.volume=0.32;
+      function go(play){
+        enter.classList.add('hidden');
+        if(play){a.play().then(function(){b.textContent='⏸';}).catch(function(){});}
+      }
+      enterBtn.addEventListener('click',function(){go(true);});
+      enterSkip.addEventListener('click',function(){go(false);});
+      b.addEventListener('click',function(){
+        if(a.paused){a.play().then(function(){b.textContent='⏸';}).catch(function(){});}
+        else{a.pause();b.textContent='▶';}
+      });
+    })();
+  </script>
+</body>
+</html>
